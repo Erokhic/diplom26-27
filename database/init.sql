@@ -106,3 +106,37 @@ CREATE TABLE documents (
   
   FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE SET NULL
 );
+
+-- изменение ролей
+ALTER TABLE users MODIFY role
+  ENUM('patient','doctor','clinic_admin','site_admin')
+  NOT NULL DEFAULT 'patient';
+
+
+-- доктор теперь имеет роль в таблице пользователей
+ALTER TABLE doctors
+  ADD COLUMN user_id INT UNIQUE,
+  ADD FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+  DROP COLUMN email,
+  DROP COLUMN password_hash;
+  
+  -- добавление записи по звонку
+  ALTER TABLE appointments
+  ADD COLUMN created_by INT NULL,
+  ADD FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL,
+  MODIFY status ENUM('pending','confirmed','cancelled','completed','no_show')
+    NOT NULL DEFAULT 'pending',
+  ADD INDEX idx_doctor_date (doctor_id, appointment_date);
+  
+  -- Журнал действий (audit_log: кто, что, когда изменил)
+  CREATE TABLE audit_log (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NULL,
+  action VARCHAR(50) NOT NULL,
+  entity VARCHAR(50) NOT NULL,
+  entity_id INT NULL,
+  details JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+  INDEX idx_entity (entity, entity_id)
+);
