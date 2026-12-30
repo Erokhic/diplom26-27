@@ -1,0 +1,101 @@
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.header__top {
+    background: var(--pale);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.header__top-row {
+    min-height: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.header__utility {
+    display: flex;
+     margin-left: auto;
+    gap: 24px;
+    color: var(--burgundy);
+    font-weight: 500;
+}
+
+.header__main {
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header__logo { flex: 0 0 128px; }
+.header__logo img { width: 128px; height: auto; }
+
+.header__nav {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 1vw, 18px);
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.header__nav a { white-space: nowrap; }
+.header__nav a:hover, .header__utility a:hover { color: var(--burgundy); text-decoration: underline; }
+
+.header__actions {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.header__phone { font-size: 14px; font-weight: 600; }
+.header__call { min-height: 44px; padding-inline: 24px; }
+.header__menu-button { display: none; }
+
+@media (max-width: 1180px) {
+    .header__menu-button {
+        display: block;
+        border: 1px solid var(--burgundy);
+        border-radius: 22px;
+        padding: 8px 18px;
+        color: var(--burgundy);
+        background: transparent;
+    }
+    .header__nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 24px #490d1914;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .header__nav--open { display: flex; }
+}
+
+@media (max-width: 650px) {
+    .header__top-row { min-height: 43px; justify-content: center; }
+    .header__top-row > span { display: none; }
+    .header__utility { gap: 12px; font-size: 10px; flex-wrap: wrap; justify-content: center; }
+    .header__main { min-height: 72px; gap: 8px; }
+    .header__logo { flex: 0 1 98px; }
+    .header__logo img { width: 98px; }
+    .header__phone { font-size: 11px; }
+    .header__call { min-height: 32px; padding-inline: 12px; font-size: 11px; }
+    .header__menu-button { padding: 7px 10px; font-size: 12px; }
+}

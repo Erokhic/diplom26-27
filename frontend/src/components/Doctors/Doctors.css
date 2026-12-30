@@ -1,0 +1,19 @@
+.doctors__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.doctor-card { border-radius: 24px; border: 1px solid var(--border); background: #fff; overflow: hidden; box-shadow: 0 6px 20px #530a1910; text-align: center; }
+.doctor-card__photo { height: 220px; background: var(--pale); display: grid; place-items: center; position: relative; }
+.doctor-card__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.doctor-card__photo img[hidden] { display: none; }
+.avatar-placeholder { width: 112px; height: 106px; position: relative; overflow: hidden; background: #f5edef; border-radius: 8px; }
+.avatar-placeholder::before { content: ""; display: block; position: absolute; width: 43px; height: 43px; left: 34px; top: 16px; border-radius: 50%; background: #e5dcde; }
+.avatar-placeholder::after { content: ""; display: block; position: absolute; width: 85px; height: 55px; left: 13px; top: 65px; border-radius: 52px 52px 0 0; background: #e5dcde; }
+.doctor-card__content { min-height: 125px; padding: 14px 18px 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.doctor-card__content h3 { font-weight: 600; font-size: 21px; line-height: 1.35; }
+.doctor-card__content p { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.doctor-card__content a { margin-top: auto; }
+
+@media (max-width: 950px) {
+    .doctors__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+    .doctors__grid { grid-template-columns: 1fr; gap: 24px; }
+}
