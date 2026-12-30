@@ -63,7 +63,33 @@ app.get('/api/contacts', async (req, res) => {
     }
 });
 
+app.get('/api/services/:id', async (req, res) => {
+    const id = Number(req.params.id);
 
+    if (!Number.isSafeInteger(id) || id <= 0) {
+        return res.status(400).json({ message: 'Некорректный ID' });
+    }
+
+    try {
+        const [rows] = await db.execute(`
+            select s.id, s.name, s.description,
+                   s.price_min, s.price_max,
+                   c.name as category
+            from services s
+            join service_categories c on s.category_id = c.id
+            where s.id = ? and s.is_published = 1
+        `, [id]);
+
+        if (rows.length === 0) {
+            return res.status(404).json({ message: 'Услуга не найдена' });
+        }
+
+        res.json(rows[0]);
+    } catch (error) {
+        console.error(error.message);
+        res.status(500).json({ message: 'Ошибка сервера' });
+    }
+});
 
 app.listen(Number(process.env.PORT), () => {
     console.log(`Сервер запущен на порту ${process.env.PORT}`);

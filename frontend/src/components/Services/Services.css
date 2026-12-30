@@ -94,8 +94,17 @@
 .service-card__icon {
     width: 48px;
     height: 48px;
-    border-radius: 12px;
-    background: #f5eeef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pale);
+    border-radius: 14px;
+}
+
+.service-card__icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
 }
 
 .service-card__title {

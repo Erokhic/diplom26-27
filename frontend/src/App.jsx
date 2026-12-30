@@ -5,6 +5,8 @@ import { Footer } from './components/Footer/Footer';
 import { Home } from './pages/Home';
 import {Routes , Route} from 'react-router-dom'
 import { ServicesPage } from './pages/ServicesPage';
+import { ServiceDetailsPage } from './pages/ServiceDetailsPage';
+import { PricesPage } from './pages/PricesPage';
 
 function App() {
     const { data: contacts } = useApi('/contacts');
@@ -18,6 +20,8 @@ function App() {
 <Routes>
 <Route path='/' element={<Home phone={phone} tel={tel} />}/>
 <Route path="/services__all" element={<ServicesPage phone={phone} tel={tel} />} />
+<Route path="/services/:id" element={<ServiceDetailsPage phone={phone} tel={tel} />} />
+<Route path="/prices" element={<PricesPage />} />
 </Routes>
             <Footer contacts={contacts} phone={phone} tel={tel} />
         </>
