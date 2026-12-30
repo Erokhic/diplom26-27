@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import './Services.css';
 import toothIcon from '../../assets/icons/tooth.svg';
+import { ServiceCard } from './ServiceCard';
 
 const formatPrice = (value) => Number(value).toLocaleString('ru-RU');
 
@@ -51,31 +52,7 @@ export const Services = () => {
 
         <div className="services__grid">
           {featuredServices.map(service => (
-            <article className="service-card" key={service.id}>
-              <div className="service-card__icon">
-                <img src={toothIcon} alt="" />
-              </div>
-             
-
-              <h3 className="service-card__title">{service.name}</h3>
-
-              {service.description && (
-                <p className="service-card__description">
-                  {service.description}
-                </p>
-              )}
-
-              <div className="service-card__bottom">
-                <strong className="service-card__price">
-                  {service.price_max == null
-                    ? `от ${formatPrice(service.price_min)} ₽`
-                    : `${formatPrice(service.price_min)}–${formatPrice(service.price_max)} ₽`}
-                </strong>
-                <a href={`/services/${service.id}`} className="service-card__button">
-                  Подробнее <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
+            <ServiceCard key={service.id} service={service} />
           ))}
         </div>
       </div>

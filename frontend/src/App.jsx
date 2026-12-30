@@ -3,6 +3,8 @@ import { useApi, phoneLink } from './api';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
 import { Home } from './pages/Home';
+import {Routes , Route} from 'react-router-dom'
+import { ServicesPage } from './pages/ServicesPage';
 
 function App() {
     const { data: contacts } = useApi('/contacts');
@@ -12,7 +14,11 @@ function App() {
     return (
         <>
             <Header phone={phone} tel={tel} />
-            <Home phone={phone} tel={tel} />
+
+<Routes>
+<Route path='/' element={<Home phone={phone} tel={tel} />}/>
+<Route path="/services__all" element={<ServicesPage phone={phone} tel={tel} />} />
+</Routes>
             <Footer contacts={contacts} phone={phone} tel={tel} />
         </>
     );
